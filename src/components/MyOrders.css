@@ -1,0 +1,144 @@
+
+.my-orders-section {
+  min-height: 80vh;
+  padding: 50px 7%;
+  background: #f5f6f8;
+}
+
+.my-orders-section h2 {
+  color: #172337;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.orders-subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.no-orders {
+  background: white;
+  padding: 50px 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.no-orders h3 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.no-orders p {
+  color: #666;
+  margin: 12px 0 20px;
+}
+
+.no-orders button {
+  background: #ffd814;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.order-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.order-card-header {
+  background: #f0f2f2;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.order-card-header span {
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-card-header p {
+  margin: 5px 0 0;
+  font-weight: 700;
+  color: #172337;
+}
+
+.order-status {
+  background: #e6f4ea;
+  color: #137333 !important;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.order-card-body {
+  padding: 20px;
+}
+
+.ordered-product {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.ordered-product img {
+  width: 120px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.ordered-product-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #172337;
+}
+
+.ordered-product-info p {
+  font-size: 14px;
+  margin: 5px 0;
+  color: #666;
+}
+
+.ordered-product-info strong {
+  color: #c45500;
+}
+
+.order-delivery-info {
+  background: #fff8e7;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.order-delivery-info p {
+  margin: 5px 0;
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .order-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ordered-product img {
+    width: 85px;
+    height: 90px;
+  }
+}

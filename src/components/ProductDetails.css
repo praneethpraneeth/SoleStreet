@@ -1,0 +1,160 @@
+
+.product-details-section {
+  min-height: 80vh;
+  padding: 45px 7%;
+  background: #ffffff;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  color: #172337;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.product-details-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.details-image {
+  background: #f5f6f8;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.details-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+}
+
+.details-info h1 {
+  color: #172337;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.details-rating {
+  color: #f5a623;
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.details-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.details-price strong {
+  font-size: 32px;
+  color: #111;
+}
+
+.details-price del {
+  color: #888;
+  font-size: 18px;
+}
+
+.details-price span {
+  background: #cc0c39;
+  color: white;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.details-description {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.details-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #172337;
+  margin-bottom: 15px;
+}
+
+.size-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.size-button {
+  width: 48px;
+  height: 45px;
+  border: 1px solid #cccccc;
+  background: white;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.size-button:hover {
+  border-color: #ff9900;
+}
+
+.size-button.selected {
+  background: #fff3cd;
+  border: 2px solid #ff9900;
+  color: #172337;
+}
+
+.selected-size {
+  margin-top: 15px;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.details-add-button {
+  width: 100%;
+  margin-top: 25px;
+  background: #ffd814;
+  border: none;
+  padding: 15px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.details-add-button:hover {
+  background: #f7ca00;
+}
+
+.delivery-note {
+  color: #15803d;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .product-details-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .details-image img {
+    height: 280px;
+  }
+
+  .details-info h1 {
+    font-size: 25px;
+  }
+}
