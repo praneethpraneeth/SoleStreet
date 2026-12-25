@@ -13,13 +13,49 @@ import ProductDetails from './components/ProductDetails.jsx';
 import Login from './components/Login.jsx';
 import Footer from './components/Footer.jsx';
 
+// GET SAVED USER
+function getStoredUser() {
+  try {
+    const user = JSON.parse(
+      localStorage.getItem('solestreet_current_user') || 'null'
+    );
+
+    if (user && typeof user.email === 'string' && user.email.trim()) {
+      return user;
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// GET WISHLIST FOR PARTICULAR USER
+function getUserWishlist(user) {
+  if (!user?.email) return [];
+
+  const email = user.email.trim().toLowerCase();
+
+  try {
+    return JSON.parse(
+      localStorage.getItem(`solestreet_wishlist_${email}`) || '[]'
+    );
+  } catch {
+    return [];
+  }
+}
+
 function App() {
+  // CART
   const [cartItems, setCartItems] = useState([]);
 
-  // WEBSITE STARTS WITH LOGIN PAGE
-  const [currentPage, setCurrentPage] = useState('login');
+  // RESTORE LOGGED-IN USER AFTER REFRESH
+  const [currentUser, setCurrentUser] = useState(() => getStoredUser());
 
-  const [currentUser, setCurrentUser] = useState(null);
+  // FIRST VISIT LOGIN, EXISTING SESSION HOME
+  const [currentPage, setCurrentPage] = useState(() =>
+    getStoredUser() ? 'home' : 'login'
+  );
 
   const [orderDetails, setOrderDetails] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -38,8 +74,10 @@ function App() {
     }
   });
 
-  // WISHLIST FOR CURRENT USER
-  const [wishlistItems, setWishlistItems] = useState([]);
+  // LOAD WISHLIST FOR SAVED USER
+  const [wishlistItems, setWishlistItems] = useState(
+    () => getUserWishlist(getStoredUser())
+  );
 
   // SAVE ORDERS
   useEffect(() => {
@@ -167,20 +205,23 @@ function App() {
   const handleLoginSuccess = (user) => {
     const email = user.email.trim().toLowerCase();
 
-    let savedWishlist = [];
+    const updatedUser = {
+      ...user,
+      email,
+    };
 
-    try {
-      savedWishlist = JSON.parse(
-        localStorage.getItem(
-          `solestreet_wishlist_${email}`
-        ) || '[]'
-      );
-    } catch {
-      savedWishlist = [];
-    }
+    // SAVE CURRENT USER
+    localStorage.setItem(
+      'solestreet_current_user',
+      JSON.stringify(updatedUser)
+    );
 
-    setCurrentUser(user);
+    // LOAD THAT USER'S WISHLIST
+    const savedWishlist = getUserWishlist(updatedUser);
+
+    setCurrentUser(updatedUser);
     setWishlistItems(savedWishlist);
+
     setSelectedCategory('all');
     setSearchQuery('');
     setCurrentPage('home');
@@ -566,7 +607,7 @@ function App() {
         </section>
       )}
 
-      {/* FOOTER - HIDDEN ON LOGIN PAGE */}
+      {/* FOOTER */}
       {currentPage !== 'login' && <Footer />}
     </>
   );
