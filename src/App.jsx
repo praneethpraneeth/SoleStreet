@@ -11,6 +11,7 @@ import MyOrders from './components/MyOrders.jsx';
 import Wishlist from './components/Wishlist.jsx';
 import ProductDetails from './components/ProductDetails.jsx';
 import Login from './components/Login.jsx';
+import Footer from './components/Footer.jsx';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -26,7 +27,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // LOAD ORDERS
+  // LOAD ALL ORDERS
   const [orders, setOrders] = useState(() => {
     try {
       return JSON.parse(
@@ -37,16 +38,8 @@ function App() {
     }
   });
 
-  // LOAD WISHLIST
-  const [wishlistItems, setWishlistItems] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem('solestreet_wishlist') || '[]'
-      );
-    } catch {
-      return [];
-    }
-  });
+  // WISHLIST FOR CURRENT USER
+  const [wishlistItems, setWishlistItems] = useState([]);
 
   // SAVE ORDERS
   useEffect(() => {
@@ -56,13 +49,17 @@ function App() {
     );
   }, [orders]);
 
-  // SAVE WISHLIST
+  // SAVE WISHLIST SEPARATELY FOR EACH EMAIL
   useEffect(() => {
+    if (!currentUser?.email) return;
+
+    const email = currentUser.email.trim().toLowerCase();
+
     localStorage.setItem(
-      'solestreet_wishlist',
+      `solestreet_wishlist_${email}`,
       JSON.stringify(wishlistItems)
     );
-  }, [wishlistItems]);
+  }, [wishlistItems, currentUser]);
 
   // ADD PRODUCT TO CART
   const handleAddToCart = (product) => {
@@ -168,7 +165,22 @@ function App() {
 
   // LOGIN / REGISTER SUCCESS
   const handleLoginSuccess = (user) => {
+    const email = user.email.trim().toLowerCase();
+
+    let savedWishlist = [];
+
+    try {
+      savedWishlist = JSON.parse(
+        localStorage.getItem(
+          `solestreet_wishlist_${email}`
+        ) || '[]'
+      );
+    } catch {
+      savedWishlist = [];
+    }
+
     setCurrentUser(user);
+    setWishlistItems(savedWishlist);
     setSelectedCategory('all');
     setSearchQuery('');
     setCurrentPage('home');
@@ -179,6 +191,11 @@ function App() {
     localStorage.removeItem('solestreet_current_user');
 
     setCurrentUser(null);
+    setWishlistItems([]);
+    setCartItems([]);
+    setOrderDetails(null);
+    setSelectedProduct(null);
+
     setCurrentPage('login');
     setSelectedCategory('all');
     setSearchQuery('');
@@ -192,6 +209,12 @@ function App() {
 
   // PLACE ORDER
   const handlePlaceOrder = (address) => {
+    if (!currentUser) {
+      alert('Please login before placing an order.');
+      setCurrentPage('login');
+      return;
+    }
+
     if (cartItems.length === 0) return;
 
     const total = cartItems.reduce(
@@ -200,8 +223,10 @@ function App() {
       0
     );
 
+    // SAVE ORDER WITH USER EMAIL
     const newOrder = {
       orderId: `SS${Date.now()}`,
+      userEmail: currentUser.email.trim().toLowerCase(),
       items: [...cartItems],
       total,
       address,
@@ -220,6 +245,17 @@ function App() {
     setCartItems([]);
     setCurrentPage('confirmation');
   };
+
+  // CURRENT USER EMAIL
+  const currentEmail = currentUser?.email
+    ?.trim()
+    .toLowerCase();
+
+  // SHOW ONLY CURRENT USER ORDERS
+  const userOrders = orders.filter(
+    (order) =>
+      order.userEmail?.trim().toLowerCase() === currentEmail
+  );
 
   // HOME PAGE
   const renderHome = () => (
@@ -303,15 +339,15 @@ function App() {
         />
       )}
 
-      {/* MY ORDERS */}
+      {/* MY ORDERS - EMAIL WISE */}
       {currentPage === 'orders' && (
         <MyOrders
-          orders={orders}
+          orders={userOrders}
           onContinueShopping={() => setCurrentPage('home')}
         />
       )}
 
-      {/* WISHLIST */}
+      {/* WISHLIST - EMAIL WISE */}
       {currentPage === 'wishlist' && (
         <Wishlist
           wishlistItems={wishlistItems}
@@ -529,6 +565,9 @@ function App() {
           </div>
         </section>
       )}
+
+      {/* FOOTER - HIDDEN ON LOGIN PAGE */}
+      {currentPage !== 'login' && <Footer />}
     </>
   );
 }

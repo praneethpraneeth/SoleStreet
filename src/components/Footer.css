@@ -1,0 +1,38 @@
+
+.sole-footer {
+  background: #172337;
+  color: white;
+  text-align: center;
+  padding: 35px 15px 20px;
+  margin-top: 40px;
+}
+
+.sole-footer h2 {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.sole-footer p {
+  color: #d1d5db;
+  margin-bottom: 15px;
+}
+
+.footer-divider {
+  width: 80%;
+  max-width: 500px;
+  height: 1px;
+  background: #526071;
+  margin: 20px auto;
+}
+
+.sole-footer .copyright-text {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .sole-footer h2 {
+    font-size: 22px;
+  }
+}
